@@ -1,15 +1,49 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en-US" data-appearance="auto">
   <head>
+    <script>
+      ;(() => {
+        const root = document.documentElement
+        // appearance is injected into this template at build time, so the very
+        // first paint can follow the site config instead of only the browser
+        // preferences and the storage
+        const appearance = root.dataset.appearance || 'auto'
+        const prefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)',
+        ).matches
+        let isDark = false
+
+        if (appearance === 'force-dark') {
+          isDark = true
+        } else if (appearance === 'force-light') {
+          isDark = false
+        } else if (appearance === 'force-auto') {
+          isDark = prefersDark
+        } else {
+          // `light` and `dark` only set the initial value, the stored
+          // preference still wins
+          const fallback =
+            appearance === 'light' || appearance === 'dark'
+              ? appearance
+              : 'auto'
+          const preference =
+            localStorage.getItem('vuepress-color-scheme') || fallback
+
+          isDark = preference === 'auto' ? prefersDark : preference === 'dark'
+        }
+
+        root.dataset.theme = isDark ? 'dark' : 'light'
+      })()
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="generator" content="VuePress 2.0.0-rc.31" />
+    <meta name="generator" content="VuePress 2.0.0-rc.33" />
     <style>
       :root {
         --vp-c-bg: #fff;
       }
 
-      [data-theme='dark'] {
+      html[data-theme='dark'] {
         --vp-c-bg: #1b1b1f;
       }
 
@@ -17,27 +51,24 @@
       body {
         background-color: var(--vp-c-bg);
       }
-    </style>
-    <script>
-      const useChoice = localStorage.getItem('vuepress-color-scheme')
-      const systemStatus =
-        'matchMedia' in window
-          ? window.matchMedia('(prefers-color-scheme: dark)').matches
-          : false
 
-      if (useChoice === 'light') {
-        document.documentElement.dataset.theme = 'light'
-      } else if (useChoice === 'dark' || systemStatus) {
-        document.documentElement.dataset.theme = 'dark'
+      /* the theme css is loaded asynchronously, so the first paint has to use
+         the theme text color to avoid a flash of the browser default color */
+      body {
+        color: #3c3c43;
       }
-    </script>
+
+      html[data-theme='dark'] body {
+        color: #dfdfd6;
+      }
+    </style>
     <meta name="charset" content="UTF‑8"><meta name="robots" content="index, follow"><title>Welcome | docs.buanet.de</title><meta name="description" content="Learn more about my projects.">
-    <link rel="stylesheet" href="/assets/css/styles.74e0eff0.css">
-    <link rel="preload" href="/assets/js/runtime~app.4a518e8c.js" as="script"><link rel="preload" href="/assets/css/styles.74e0eff0.css" as="style"><link rel="preload" href="/assets/js/656.9063b7f6.js" as="script"><link rel="preload" href="/assets/js/app.f7c1e1eb.js" as="script">
+    <link rel="stylesheet" href="/assets/css/styles.01f6e297.css">
+    <link rel="preload" href="/assets/js/runtime~app.dc32b109.js" as="script"><link rel="preload" href="/assets/css/styles.01f6e297.css" as="style"><link rel="preload" href="/assets/js/711.58c4d742.js" as="script"><link rel="preload" href="/assets/js/app.f17e0628.js" as="script">
     
   </head>
   <body>
-    <div id="app"><!--[--><div class="vp-theme-container no-sidebar external-link-icon" vp-container><!--[--><!----><!--]--><div class="vp-sidebar-mask"></div><!--[--><aside class="vp-sidebar" vp-sidebar><nav class="vp-navbar-items" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/about/" aria-label="About me"><!--[--><!--[--><!--]--><!--]-->About me<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><div class="vp-navbar-dropdown-wrapper"><button class="vp-navbar-dropdown-title" type="button" aria-label="Projects"><span class="title">Projects</span><span class="arrow down"></span></button><button class="vp-navbar-dropdown-title-mobile" type="button" aria-label="Projects"><span class="title">Projects</span><span class="right arrow"></span></button><ul class="vp-navbar-dropdown" style="display:none;"><!--[--><li class="vp-navbar-dropdown-item"><a class="route-link auto-link" href="/iobroker-docker-image/" aria-label="ioBroker Docker Image"><!--[--><!--[--><!--]--><!--]-->ioBroker Docker Image<!--[--><!--[--><!--]--><!--]--></a></li><li class="vp-navbar-dropdown-item"><a class="route-link auto-link" href="/iobroker-raspberrypios-image/" aria-label="ioBroker Raspberry Pi OS Image"><!--[--><!--[--><!--]--><!--]-->ioBroker Raspberry Pi OS Image<!--[--><!--[--><!--]--><!--]--></a></li><!--]--></ul></div></div><div class="vp-navbar-item"><div class="vp-navbar-dropdown-wrapper"><button class="vp-navbar-dropdown-title" type="button" aria-label="Docs"><span class="title">Docs</span><span class="arrow down"></span></button><button class="vp-navbar-dropdown-title-mobile" type="button" aria-label="Docs"><span class="title">Docs</span><span class="right arrow"></span></button><ul class="vp-navbar-dropdown" style="display:none;"><!--[--><li class="vp-navbar-dropdown-item"><a class="route-link auto-link" href="/iobroker-docker-image/docs/" aria-label="ioBroker Docker Image Docs"><!--[--><!--[--><!--]--><!--]-->ioBroker Docker Image Docs<!--[--><!--[--><!--]--><!--]--></a></li><li class="vp-navbar-dropdown-item"><a class="route-link auto-link" href="/iobroker-raspberrypios-image/docs/" aria-label="ioBroker Raspberry Pi OS Image Docs"><!--[--><!--[--><!--]--><!--]-->ioBroker Raspberry Pi OS Image Docs<!--[--><!--[--><!--]--><!--]--></a></li><!--]--></ul></div></div><div class="vp-navbar-item"><div class="vp-navbar-dropdown-wrapper"><button class="vp-navbar-dropdown-title" type="button" aria-label="Select language"><span class="title">Language</span><span class="arrow down"></span></button><button class="vp-navbar-dropdown-title-mobile" type="button" aria-label="Select language"><span class="title">Language</span><span class="right arrow"></span></button><ul class="vp-navbar-dropdown" style="display:none;"><!--[--><li class="vp-navbar-dropdown-item"><a class="route-link route-link-active auto-link" href="/contact" aria-label="English"><!--[--><!--[--><!--]--><!--]-->English<!--[--><!--[--><!--]--><!--]--></a></li><li class="vp-navbar-dropdown-item"><a class="route-link auto-link" href="/de/" aria-label="Deutsch"><!--[--><!--[--><!--]--><!--]-->Deutsch<!--[--><!--[--><!--]--><!--]--></a></li><!--]--></ul></div></div><!--]--></nav><!--[--><!--]--><!----><!--[--><!--]--></aside><!--]--><!--[--><main class="vp-home"><header class="vp-hero"><!----><!----><!----><!----></header><!----><div vp-content><div><h1 id="contact" tabindex="-1"><a class="header-anchor" href="#contact"><span>Contact</span></a></h1><iframe src="https://contact.buanet.de" style="border:0px #ffffff none;" name="contact" scrolling="no" frameborder="1" marginheight="0px" marginwidth="0px" height="600px" width="100%" allowfullscreen></iframe></div></div><!--[--><div class="vp-footer" vp-footer>Copyright © 2022 - 2026 André Germann</div><!--]--></main><!--]--></div><!--[--><!----><!--]--><!--]--></div>
-    <script src="/assets/js/runtime~app.4a518e8c.js" defer></script><script src="/assets/js/656.9063b7f6.js" defer></script><script src="/assets/js/app.f7c1e1eb.js" defer></script>
+    <div id="app"><!--[--><div class="vp-theme-container" data-v-25f20975><!--[--><!--]--><!--[--><span tabindex="-1" data-v-27d0b9b1></span><a href="#vp-content" class="vp-skip-link visually-hidden" data-v-27d0b9b1>Skip to content</a><!--]--><!----><header class="vp-nav" data-v-25f20975 data-v-8118a1c2><div class="vp-navbar home top" data-v-8118a1c2 data-v-53976258><div class="wrapper" data-v-53976258><div class="container" data-v-53976258><div class="title" data-v-53976258><div class="vp-navbar-title" data-v-53976258 data-v-5933aee3><a class="route-link title" href="/" title="docs.buanet.de" data-v-5933aee3><!--[--><!--]--><!--[--><!--[--><!--[--><img class="vp-image dark logo" src="/images/logo_dark.png" alt data-v-cea32ae8><!--]--><!--[--><img class="vp-image light logo" src="/images/logo.png" alt data-v-cea32ae8><!--]--><!--]--><!--]--><span data-v-5933aee3>docs.buanet.de</span><!--[--><!--]--></a></div></div><div class="content" data-v-53976258><div class="content-body" data-v-53976258><!--[--><!--]--><div class="vp-navbar-search search" data-v-53976258 data-v-3920b20d><form class="vp-search-bar" role="search" data-v-3920b20d><input type="search" role="combobox" placeholder="Search" aria-label="Search" aria-autocomplete="list" aria-expanded="false" aria-controls="search-box-v-0-suggestions" autocomplete="off" spellcheck="false" value><!----></form></div><nav aria-label="Main Navigation" class="vp-nav-menu vp-navbar-menu menu" data-v-53976258 data-v-64b3c0fb><ul class="list" data-v-64b3c0fb><!--[--><li class="" data-v-64b3c0fb><a class="route-link vp-link link vp-nav-menu-link vp-navbar-menu-link" href="/about/" data-v-64b3c0fb data-v-548a6ef5 data-v-3bf8fdb4><!--[--><!----><span dir="auto" data-v-548a6ef5 data-v-3bf8fdb4-s>About me</span><!--]--></a></li><li class="" data-v-64b3c0fb><div class="vp-flyout vp-nav-menu-group vp-navbar-menu-group" data-v-64b3c0fb data-v-f7df39ec data-v-556080f8><button type="button" class="button" aria-expanded="false" aria-controls="v-2" data-v-556080f8><span class="text" data-v-556080f8><!----><span dir="auto" data-v-556080f8>Projects</span><span class="vpi-chevron-down text-icon" aria-hidden="true" data-v-556080f8></span></span></button><div class="menu" id="v-2" data-v-556080f8><div class="vp-menu" data-v-556080f8 data-v-fbcb97ca><ul class="items" data-v-fbcb97ca><!--[--><!--[--><li class="vp-menu-link" data-v-fbcb97ca data-v-31ad3e22><a class="route-link vp-link link" href="/iobroker-docker-image/" data-v-31ad3e22 data-v-3bf8fdb4><!--[--><!----><span dir="auto" data-v-31ad3e22 data-v-3bf8fdb4-s>ioBroker Docker Image</span><!--]--></a></li><!--]--><!--[--><li class="vp-menu-link" data-v-fbcb97ca data-v-31ad3e22><a class="route-link vp-link link" href="/iobroker-raspberrypios-image/" data-v-31ad3e22 data-v-3bf8fdb4><!--[--><!----><span dir="auto" data-v-31ad3e22 data-v-3bf8fdb4-s>ioBroker Raspberry Pi OS Image</span><!--]--></a></li><!--]--><!--]--></ul><!--[--><!--]--></div></div></div></li><li class="" data-v-64b3c0fb><div class="vp-flyout vp-nav-menu-group vp-navbar-menu-group" data-v-64b3c0fb data-v-f7df39ec data-v-556080f8><button type="button" class="button" aria-expanded="false" aria-controls="v-4" data-v-556080f8><span class="text" data-v-556080f8><!----><span dir="auto" data-v-556080f8>Docs</span><span class="vpi-chevron-down text-icon" aria-hidden="true" data-v-556080f8></span></span></button><div class="menu" id="v-4" data-v-556080f8><div class="vp-menu" data-v-556080f8 data-v-fbcb97ca><ul class="items" data-v-fbcb97ca><!--[--><!--[--><li class="vp-menu-link" data-v-fbcb97ca data-v-31ad3e22><a class="route-link vp-link link" href="/iobroker-docker-image/docs/" data-v-31ad3e22 data-v-3bf8fdb4><!--[--><!----><span dir="auto" data-v-31ad3e22 data-v-3bf8fdb4-s>ioBroker Docker Image Docs</span><!--]--></a></li><!--]--><!--[--><li class="vp-menu-link" data-v-fbcb97ca data-v-31ad3e22><a class="route-link vp-link link" href="/iobroker-raspberrypios-image/docs/" data-v-31ad3e22 data-v-3bf8fdb4><!--[--><!----><span dir="auto" data-v-31ad3e22 data-v-3bf8fdb4-s>ioBroker Raspberry Pi OS Image Docs</span><!--]--></a></li><!--]--><!--]--></ul><!--[--><!--]--></div></div></div></li><!--]--></ul></nav><div class="vp-flyout vp-nav-translations vp-navbar-translations translations" data-v-53976258 data-v-e9215af8 data-v-556080f8><button type="button" class="button" aria-expanded="false" aria-controls="v-6" aria-label="Language" data-v-556080f8><span class="text" data-v-556080f8><span class="vpi-languages vp-theme-icon option-icon" data-v-556080f8 data-v-63b49dae></span><!----><span class="vpi-chevron-down text-icon" aria-hidden="true" data-v-556080f8></span></span></button><div class="menu" id="v-6" data-v-556080f8><div class="vp-menu" data-v-556080f8 data-v-fbcb97ca><!----><!--[--><!--[--><p class="title" data-v-e9215af8 data-v-556080f8-s data-v-fbcb97ca-s>English</p><ul class="items" data-v-e9215af8 data-v-556080f8-s data-v-fbcb97ca-s><!--[--><li class="vp-menu-link" data-v-e9215af8 data-v-556080f8-s data-v-fbcb97ca-s data-v-31ad3e22><a class="route-link vp-link link" href="/de/" rel="alternate" lang="de-DE" hreflang="de-DE" dir="ltr" data-allow-mismatch="attribute" data-v-31ad3e22 data-v-3bf8fdb4><!--[--><!----><span dir="auto" data-v-31ad3e22 data-v-3bf8fdb4-s>Deutsch</span><!--]--></a></li><!--]--></ul><!--]--><!--]--></div></div></div><div class="vp-nav-appearance vp-navbar-appearance appearance" data-v-53976258 data-v-96f1e246><!----><button class="vp-switch vp-switch-appearance" type="button" role="switch" title="Switch to dark theme" aria-checked="false" aria-label="Appearance" data-v-96f1e246 data-v-51832605 data-v-9d16d0aa><span class="check" data-v-9d16d0aa><span class="icon" data-v-9d16d0aa><!--[--><span class="vpi-sun sun" aria-hidden="true" data-v-51832605 data-v-9d16d0aa-s></span><span class="vpi-moon moon" aria-hidden="true" data-v-51832605 data-v-9d16d0aa-s></span><!--]--></span></span></button></div><!----><!----><!--[--><!--]--><button type="button" class="vp-navbar-hamburger hamburger" aria-label="Menu" aria-expanded="false" data-v-53976258 data-v-6abfac04><span class="container" aria-hidden="true" data-v-6abfac04><span class="top" data-v-6abfac04></span><span class="middle" data-v-6abfac04></span><span class="bottom" data-v-6abfac04></span></span></button></div></div></div></div><div class="divider" data-v-53976258><div class="divider-line" data-v-53976258></div></div></div><!----></header><!----><!----><div class="vp-content is-home" id="vp-content" vp-content data-v-25f20975 data-v-3fa25401><div class="vp-home" data-v-3fa25401 data-v-0b6fc498><!--[--><!--]--><div class="vp-hero vp-home-hero" data-v-0b6fc498 data-v-61fe3f80><div class="container" data-v-61fe3f80><div class="main" data-v-61fe3f80><!--[--><!--]--><!--[--><h1 class="heading" data-v-61fe3f80><!----><!----></h1><!----><!--]--><!--[--><!--]--><!----><!--[--><!--]--></div><!----></div></div><!--[--><!--]--><!--[--><!--]--><!----><!--[--><!--]--><div class="vp-home-content vp-doc container" data-v-0b6fc498 data-v-693783c9><!--[--><div data-v-0b6fc498><h1 id="contact" tabindex="-1"><a class="header-anchor" href="#contact"><span>Contact</span></a></h1><iframe src="https://contact.buanet.de" style="border:0px #ffffff none;" name="contact" scrolling="no" frameborder="1" marginheight="0px" marginwidth="0px" height="600px" width="100%" allowfullscreen></iframe></div><!--]--></div></div></div><footer class="vp-footer" data-v-25f20975 data-v-17efb450><div class="container" data-v-17efb450><p class="message" data-v-17efb450><bdi data-v-17efb450>Copyright © 2022 - 2026 André Germann</bdi></p></div></footer><!--[--><!--]--></div><!--[--><!----><!--]--><!--]--></div>
+    <script src="/assets/js/runtime~app.dc32b109.js" defer></script><script src="/assets/js/711.58c4d742.js" defer></script><script src="/assets/js/app.f17e0628.js" defer></script>
   </body>
 </html>
