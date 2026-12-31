@@ -1,0 +1,4 @@
+/* VuePress reserves space even when the home hero has no content. */
+.vp-home-hero:has(.heading:empty):not(:has(img, a, p)) {
+    display: none;
+}

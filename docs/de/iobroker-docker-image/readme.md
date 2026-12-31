@@ -37,21 +37,29 @@ When using comments plugin on this site, the permalink tag length can be max 27 
 
 ![ioBroker Logo](/images/iobroker_logo.png)
 
-[![Release](https://img.shields.io/github/v/release/buanet/ioBroker.docker?style=flat)](https://github.com/buanet/ioBroker.docker/releases)
-[![Pre-Release)](https://img.shields.io/github/v/tag/buanet/ioBroker.docker?include_prereleases&label=pre-release)](https://github.com/buanet/ioBroker.docker/releases)
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/buanet/ioBroker.docker/build-debian12-latest_sep.yml?branch=main)](https://github.com/buanet/ioBroker.docker/actions/workflows/build-debian12-latest_sep.yml)
-[![Github Issues](https://img.shields.io/github/issues/buanet/ioBroker.docker?style=flat)](https://github.com/buanet/ioBroker.docker/issues)
-[![Github Pull Requests](https://img.shields.io/github/issues-pr/buanet/ioBroker.docker?style=flat)](https://github.com/buanet/ioBroker.docker/pulls)
-[![GitHub Discussions](https://img.shields.io/github/discussions/buanet/ioBroker.docker)](https://github.com/buanet/ioBroker.docker/discussions)<br>
-[![Arch](https://img.shields.io/badge/arch-amd64%20%7C%20arm64v8-blue)](https://hub.docker.com/repository/docker/buanet/iobroker)
-[![Docker Image Size (tag)](https://img.shields.io/docker/image-size/buanet/iobroker/latest?style=flat)](https://hub.docker.com/repository/docker/buanet/iobroker)
-[![Docker Pulls](https://img.shields.io/docker/pulls/buanet/iobroker?style=flat)](https://hub.docker.com/repository/docker/buanet/iobroker)
-[![Docker Stars](https://img.shields.io/docker/stars/buanet/iobroker?style=flat)](https://hub.docker.com/repository/docker/buanet/iobroker)<br>
-[![Source](https://img.shields.io/badge/source-github-blue?style=flat)](https://github.com/buanet/ioBroker.docker)
-[![GitHub forks](https://img.shields.io/github/forks/buanet/ioBroker.docker)](https://github.com/buanet/ioBroker.docker/network)
-[![GitHub stars](https://img.shields.io/github/stars/buanet/ioBroker.docker)](https://github.com/buanet/ioBroker.docker/stargazers)
-[![License](https://img.shields.io/github/license/buanet/ioBroker.docker?style=flat)](https://github.com/buanet/ioBroker.docker/blob/master/LICENSE.md)
-[![Donate](https://img.shields.io/badge/donate-paypal-blue?style=flat)](https://paypal.me/buanet)
+<div class="project-badges">
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+    <a href="https://github.com/buanet/ioBroker.docker/releases" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/github/v/release/buanet/ioBroker.docker?style=flat" alt="Release"></a>
+    <a href="https://github.com/buanet/ioBroker.docker/releases" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/github/v/tag/buanet/ioBroker.docker?include_prereleases&amp;label=pre-release" alt="Pre-Release)"></a>
+    <a href="https://github.com/buanet/ioBroker.docker/actions/workflows/build-debian12-latest_sep.yml" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/github/actions/workflow/status/buanet/ioBroker.docker/build-debian12-latest_sep.yml?branch=main" alt="GitHub Workflow Status"></a>
+    <a href="https://github.com/buanet/ioBroker.docker/issues" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/github/issues/buanet/ioBroker.docker?style=flat" alt="Github Issues"></a>
+    <a href="https://github.com/buanet/ioBroker.docker/pulls" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/github/issues-pr/buanet/ioBroker.docker?style=flat" alt="Github Pull Requests"></a>
+    <a href="https://github.com/buanet/ioBroker.docker/discussions" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/github/discussions/buanet/ioBroker.docker" alt="GitHub Discussions"></a>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+    <a href="https://hub.docker.com/repository/docker/buanet/iobroker" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/badge/arch-amd64%20%7C%20arm64v8-blue" alt="Arch"></a>
+    <a href="https://hub.docker.com/repository/docker/buanet/iobroker" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/docker/image-size/buanet/iobroker/latest?style=flat" alt="Docker Image Size (tag)"></a>
+    <a href="https://hub.docker.com/repository/docker/buanet/iobroker" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/docker/pulls/buanet/iobroker?style=flat" alt="Docker Pulls"></a>
+    <a href="https://hub.docker.com/repository/docker/buanet/iobroker" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/docker/stars/buanet/iobroker?style=flat" alt="Docker Stars"></a>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+    <a href="https://github.com/buanet/ioBroker.docker" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/badge/source-github-blue?style=flat" alt="Source"></a>
+    <a href="https://github.com/buanet/ioBroker.docker/network" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/github/forks/buanet/ioBroker.docker" alt="GitHub forks"></a>
+    <a href="https://github.com/buanet/ioBroker.docker/stargazers" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/github/stars/buanet/ioBroker.docker" alt="GitHub stars"></a>
+    <a href="https://github.com/buanet/ioBroker.docker/blob/master/LICENSE.md" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/github/license/buanet/ioBroker.docker?style=flat" alt="License"></a>
+    <a href="https://paypal.me/buanet" target="_blank" rel="noopener noreferrer"><img style="display: block; margin: 0;" src="https://img.shields.io/badge/donate-paypal-blue?style=flat" alt="Donate"></a>
+  </div>
+</div>
 
 ## Überblick
 

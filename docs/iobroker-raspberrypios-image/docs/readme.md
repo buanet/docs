@@ -142,7 +142,7 @@ The following language settings are set by default.
 |keyboard keymap|gb|
 |keyboard layout|English (UK)|
 
-Changing the default settings is possible before flashing the image ([see advanced options](iobroker-raspberrypios-image/docs/#flash-the-image)) or  by using the builtin "Raspberry Pi Software Configuration Tool". To start, login to the command line and run `sudo raspi-config`. For more information see the [official Raspberry Pi Documentation](https://www.raspberrypi.com/documentation/computers/configuration.html).
+Changing the default settings is possible before flashing the image ([see advanced options](#flash-the-image)) or  by using the builtin "Raspberry Pi Software Configuration Tool". To start, login to the command line and run `sudo raspi-config`. For more information see the [official Raspberry Pi Documentation](https://www.raspberrypi.com/documentation/computers/configuration.html).
 
 ---
 

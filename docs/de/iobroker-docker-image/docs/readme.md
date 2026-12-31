@@ -101,7 +101,7 @@ Um deinen ioBroker-Container entsprechend deiner Anforderungen zu konfigurieren,
 |AVAHI|nein|false|Aktiviert den Avahi-Dienst, welcher z.B. vom yahka Adapter verwendet wird, kann "true" oder "false" sein.|
 |DEBUG|nein|false|Aktiviert die erweiterte Log-Ausgabe für den container, kann `true`oder `false` sein. (!!! Bitte nur setzen wenn wirklich benötigt !!!)|
 |IOB_ADMINPORT|nein|8081|Setzt den Port des ioBroker Admin, muss eine Zahl sein|
-|IOB_BACKITUP_EXTDB|nein|false|Aktiviert die Backup-Möglichkeit von externen Datenbanken im ioBroker backitup Adapter, kann `true`oder `false` sein. (!!! Bitte stelle sicher, dass du [dies](#backup) gelesen hast !!!)|
+|IOB_BACKITUP_EXTDB|nein|false|Aktiviert die Backup-Möglichkeit von externen Datenbanken im ioBroker backitup Adapter, kann `true`oder `false` sein. (!!! Bitte stelle sicher, dass du [dies](#sicherung) gelesen hast !!!)|
 |IOB_MULTIHOST|nein|[not set]|Setzt den ioBroker als `master` oder `slave` für Multihost Unterstützung|
 |IOB_OBJECTSDB_TYPE|nein|jsonl|Setzt den Typ der ioBroker Objects DB, kann `jsonl`, `file`(veraltet) oder `redis` sein|
 |IOB_OBJECTSDB_HOST|nein|127.0.0.1|Setzt den/ die Host(s) für die ioBroker Objects DB, kann im Fall von Redis Sentinel eine Komma getrennte Liste sein|
@@ -214,7 +214,7 @@ Mit mindestens ioBroker Docker Image v8.1.0, js-controller v5.0.10 und admin v6.
 
 Natürlich kannst du immer noch das js-controller-Upgrade über die Befehlszeile durchführen.
 
-**Ohne die Hilfe des [Maintenance-Scripts](#use-maintenance-script), auch bekannt als "der hacky Weg"**
+**Ohne die Hilfe des [Maintenance-Scripts](#benutze-maintenance-script), auch bekannt als "der hacky Weg"**
 ```sh
 pkill -u iobroker
 iobroker update
@@ -222,7 +222,7 @@ iobroker upgrade self
 ```
 Anschließend muss der Container manuell neu gestartet werden.
 
-**Mit Hilfe des [Maintenance-Scripts](#use-maintenance-script), auch bekannt als "der empfohlene Weg"**
+**Mit Hilfe des [Maintenance-Scripts](#benutze-maintenance-script), auch bekannt als "der empfohlene Weg"**
 ```sh
 maintenance on
 maintenance upgrade
@@ -236,7 +236,7 @@ Wenn du deine ioBroker-Installation auf eine neue Hauptversion des ioBroker Dock
 Wenn du planst, deinen Docker-Container auf eine neue Hauptversion zu aktualisieren, stelle sicher, dass du die [Release Notes](https://github.com/buanet/ioBroker.docker/releases/latest) gelesen hast.
 
 ::: danger WARNUNG
-Es besteht immer ein geringes Risiko eines Fehlers beim Upgrade auf eine neue Hauptversion. Um dieses Risiko zu minimieren, stelle sicher, dass dein js-controller und deine Adapter auf dem neuesten Stand sind und prüfe erneut ob du ein gültiges [Backup](#backup) deines ioBrokers hast!
+Es besteht immer ein geringes Risiko eines Fehlers beim Upgrade auf eine neue Hauptversion. Um dieses Risiko zu minimieren, stelle sicher, dass dein js-controller und deine Adapter auf dem neuesten Stand sind und prüfe erneut ob du ein gültiges [Backup](#sicherung) deines ioBrokers hast!
 :::
 
 Im Allgemeinen erfolgt das Upgrade auf eine neue Hauptversion genauso wie jedes andere Update eines Docker-Images, indem du deinen Container einfach aus dem neuen ioBroker Docker-Image neu erstellst.

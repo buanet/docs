@@ -27,11 +27,13 @@ To get away from computer screens and all the nerdy IT stuff I like to spend my 
 
 ### Contact
 
-<a href="https://github.com/buanet" target="_blank"><img src='/images/profile/github.png' alt="Github Logo" style="width:64px"></a>&nbsp;&nbsp;&nbsp;
-<a href="https://discordapp.com/users/591003148542279690" target="_blank"><img src='/images/profile/discord.png' alt="Discord Logo" style="width:64px"></a>&nbsp;&nbsp;&nbsp;
-<a href="https://t.me/buanet" target="_blank"><img src='/images/profile/telegram.png' alt="Telegram Logo" style="width:64px"></a>&nbsp;&nbsp;&nbsp;
-<a href="https://forum.iobroker.net/user/andre" target="_blank"><img src='/images/profile/iobroker.png' alt="ioBroker Logo" style="width:64px"></a>&nbsp;&nbsp;&nbsp;
-<a href="https://www.xing.com/profile/Andre_Germann3/cv" target="_blank"><img src='/images/profile/xing.png' alt="Xing Logo" style="width:64px"></a>&nbsp;&nbsp;&nbsp;
+<div class="contact-icons" style="display: grid; grid-template-columns: repeat(5, minmax(0, 64px)); gap: 12px; align-items: center">
+<a href="https://github.com/buanet" target="_blank"><img src='/images/profile/github.png' alt="Github Logo"></a>
+<a href="https://discordapp.com/users/591003148542279690" target="_blank"><img src='/images/profile/discord.png' alt="Discord Logo"></a>
+<a href="https://t.me/buanet" target="_blank"><img src='/images/profile/telegram.png' alt="Telegram Logo"></a>
+<a href="https://forum.iobroker.net/user/andre" target="_blank"><img src='/images/profile/iobroker.png' alt="ioBroker Logo"></a>
+<a href="https://www.xing.com/profile/Andre_Germann3/cv" target="_blank"><img src='/images/profile/xing.png' alt="Xing Logo"></a>
+</div>
 <!--
 <a href="https://www.youtube.com/@andre.buanet/" target="_blank"><img src='/images/profile/youtube.png' alt="Youtube Logo" style="width:64px"></a>&nbsp;&nbsp;&nbsp;
 <a href="https://twitter.com/buanetde" target="_blank"><img src='/images/profile/twitter.png' alt="Twitter Logo" style="width:64px"></a>&nbsp;&nbsp;&nbsp;

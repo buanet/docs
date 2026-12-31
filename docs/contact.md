@@ -1,5 +1,5 @@
 ---
-home: true
+type: home
 heroText: null
 tagline: null
 title: Welcome

@@ -19,8 +19,8 @@ export default {
   theme: defaultTheme({
     locales: {
       '/': {
-        selectLanguageName: 'English',
-        selectLanguageText: 'Language',
+        label: 'English',
+        langMenuLabel: 'Language',
         navbar: [
           {
             text: 'About me',
@@ -28,17 +28,17 @@ export default {
           },
           {
             text: 'Projects',
-            children: ['/iobroker-docker-image/readme.md', '/iobroker-raspberrypios-image/readme.md'],
+            items: ['/iobroker-docker-image/readme.md', '/iobroker-raspberrypios-image/readme.md'],
           },
           {
             text: 'Docs',
-            children: ['/iobroker-docker-image/docs/readme.md', '/iobroker-raspberrypios-image/docs/readme.md'],
+            items: ['/iobroker-docker-image/docs/readme.md', '/iobroker-raspberrypios-image/docs/readme.md'],
           },
         ],
       },
       '/de/': {
-        selectLanguageName: 'Deutsch',
-        selectLanguageText: 'Sprache',
+        label: 'Deutsch',
+        langMenuLabel: 'Sprache',
         navbar: [
           // NavbarItem
           {
@@ -47,17 +47,16 @@ export default {
           },
           {
             text: 'Projekte',
-            children: ['/de/iobroker-docker-image/readme.md', '/de/iobroker-raspberrypios-image/readme.md'],
+            items: ['/de/iobroker-docker-image/readme.md', '/de/iobroker-raspberrypios-image/readme.md'],
           },
           {
             text: 'Doku',
-            children: ['/de/iobroker-docker-image/docs/readme.md', '/de/iobroker-raspberrypios-image/docs/readme.md'],
+            items: ['/de/iobroker-docker-image/docs/readme.md', '/de/iobroker-raspberrypios-image/docs/readme.md'],
           },
         ],
       },
     },
-    logo: '/images/logo.png',
-    logoDark: '/images/logo_dark.png',
+    logo: { light: '/images/logo.png', dark: '/images/logo_dark.png' },
     editLink: false,
     contributors: false,
   }),

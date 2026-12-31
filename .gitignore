@@ -3,3 +3,4 @@ node_modules
 .cache
 .vscode
 cspell.json
+docs/.vuepress/dist/
