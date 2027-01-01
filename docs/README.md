@@ -3,7 +3,7 @@ type: home
 heroText: null
 tagline: null
 title: Welcome
-footer: Copyright © 2022 - 2026 André Germann
+footer: Copyright © 2022 - 2027 André Germann
 head:
   - - meta
     - name: google-site-verification
